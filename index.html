@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elegant Image Gallery</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+  <div id="app" class="min-h-screen">
+    <!-- Header/Navigation -->
+    <header id="header" class="sticky top-0 bg-white bg-opacity-95 backdrop-filter backdrop-blur-sm shadow-sm z-10 transition-all duration-200">
+      <div class="container mx-auto px-4 py-4">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+          <div class="flex items-center mb-4 md:mb-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z"></path>
+              <circle cx="8.5" cy="8.5" r="1.5"></circle>
+              <path d="m21 15-5-5L5 21"></path>
+            </svg>
+            <h1 class="ml-2 text-xl font-semibold text-gray-800">Galeria</h1>
+          </div>
+          
+          <div class="w-full md:w-auto">
+            <div class="tags-container flex flex-wrap justify-center md:justify-end gap-2">
+              <button class="tag-btn active px-3 py-1 text-sm rounded-full bg-indigo-500 text-white transition-all hover:bg-indigo-600" data-tag="all">All</button>
+              <button class="tag-btn px-3 py-1 text-sm rounded-full bg-gray-200 text-gray-700 transition-all hover:bg-gray-300" data-tag="nature">Nature</button>
+              <button class="tag-btn px-3 py-1 text-sm rounded-full bg-gray-200 text-gray-700 transition-all hover:bg-gray-300" data-tag="urban">Urban</button>
+              <button class="tag-btn px-3 py-1 text-sm rounded-full bg-gray-200 text-gray-700 transition-all hover:bg-gray-300" data-tag="portrait">Portrait</button>
+              <button class="tag-btn px-3 py-1 text-sm rounded-full bg-gray-200 text-gray-700 transition-all hover:bg-gray-300" data-tag="travel">Travel</button>
+              <button class="tag-btn px-3 py-1 text-sm rounded-full bg-gray-200 text-gray-700 transition-all hover:bg-gray-300" data-tag="minimal">Minimal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+      <!-- Theme Toggle -->
+      <div class="flex justify-end mb-6">
+        <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 hover:bg-gray-300 transition-colors">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+      
+      <!-- Gallery Grid -->
+      <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Images will be inserted here by JavaScript -->
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="flex justify-center items-center py-12">
+        <svg class="animate-spin h-8 w-8 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white py-6 border-t border-gray-200">
+      <div class="container mx-auto px-4 text-center text-gray-500 text-sm">
+        <p>© 2025 Galeria. All images are from <a href="https://www.pexels.com" class="text-indigo-500 hover:underline">Pexels</a>.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/gallery-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
